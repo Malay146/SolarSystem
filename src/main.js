@@ -23,6 +23,13 @@ const venusTexture = textureLoader.load('/textures/2k_venus_surface.jpg');
 const earthTexture = textureLoader.load('/textures/2k_earth_daymap.jpg');
 const marsTexture = textureLoader.load('/textures/2k_mars.jpg');
 
+// Set color space for all textures (CRITICAL for proper rendering)
+sunTexture.colorSpace = THREE.SRGBColorSpace;
+mercuryTexture.colorSpace = THREE.SRGBColorSpace;
+venusTexture.colorSpace = THREE.SRGBColorSpace;
+earthTexture.colorSpace = THREE.SRGBColorSpace;
+marsTexture.colorSpace = THREE.SRGBColorSpace;
+
 // scene.background = backgroundTexture;
 const backgroundCubeMap = cubeTextureLoader.load([
   'px.png',
@@ -249,9 +256,9 @@ const planetMeshes = planets.map((planet) => {
 scene.add(sun);
 
 //adding lights
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.15); // Slightly brighter for distant planets
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.3); // Balanced ambient light
 scene.add(ambientLight);
-const pointLight = new THREE.PointLight(0xffffff, 500); // Increased intensity
+const pointLight = new THREE.PointLight(0xffffff, 3); // Proper sun intensity
 scene.add(pointLight);
 pointLight.position.copy(sun.position); // Make the sun a light source
 
@@ -288,6 +295,11 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Optimize for high-DPI screens
 
+// Color management (CRITICAL for proper lighting and materials)
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1;
+
 // Set up the EffectComposer
 const composer = new EffectComposer(renderer);
 composer.setSize(window.innerWidth, window.innerHeight);
@@ -299,9 +311,9 @@ composer.addPass(renderPass);
 // Bloom pass (adds glow effect)
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  3.5,  // strength
-  0.9,  // radius
-  0.85  // threshold
+  1.2,  // strength - balanced glow
+  0.6,  // radius - tighter bloom
+  0.8   // threshold - what gets bloom
 );
 composer.addPass(bloomPass);
 
@@ -310,6 +322,7 @@ composer.addPass(bloomPass);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
+controls.enablePan = false; // Disable panning/dragging
 // Responsive zoom limits
 if (window.innerWidth < 768) {
   controls.minDistance = 10;   // Can zoom closer on mobile
