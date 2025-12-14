@@ -14,14 +14,14 @@ const scene = new THREE.Scene();
 //add textureLoader
 const textureLoader = new THREE.TextureLoader();
 const cubeTextureLoader = new THREE.CubeTextureLoader();
-cubeTextureLoader.setPath('../static/textures/cubeMap/');
+cubeTextureLoader.setPath('/textures/cubeMap/');
 
 //adding textures
-const sunTexture = textureLoader.load('static/textures/2k_sun.jpg');
-const mercuryTexture = textureLoader.load('static/textures/2k_mercury.jpg');
-const venusTexture = textureLoader.load('static/textures/2k_venus_surface.jpg');
-const earthTexture = textureLoader.load('static/textures/2k_earth_daymap.jpg');
-const marsTexture = textureLoader.load('static/textures/2k_mars.jpg');
+const sunTexture = textureLoader.load('/textures/2k_sun.jpg');
+const mercuryTexture = textureLoader.load('/textures/2k_mercury.jpg');
+const venusTexture = textureLoader.load('/textures/2k_venus_surface.jpg');
+const earthTexture = textureLoader.load('/textures/2k_earth_daymap.jpg');
+const marsTexture = textureLoader.load('/textures/2k_mars.jpg');
 
 // scene.background = backgroundTexture;
 const backgroundCubeMap = cubeTextureLoader.load([
@@ -33,6 +33,8 @@ const backgroundCubeMap = cubeTextureLoader.load([
   'nz.png',
 ])
 scene.background = backgroundCubeMap;
+scene.environment = backgroundCubeMap;
+
 
 // adding geometry 
 const sphereGeometry = new THREE.SphereGeometry(1, 32, 32); 
