@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite App</title>
+  </head>
+  <body>
+    <canvas class="threejs"></canvas>
+    <div class="main">
+      <h1 class="text">Solar System</h1>
+    </div>
+    
+    <!-- Exit Focus Mode Button -->
+    <button class="exit-focus-btn" id="exitFocusBtn" style="display: none;">Exit Focus Mode</button>
+    
+    <!-- Planet Info Overlay -->
+    <div class="planet-overlay" id="planetOverlay">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <div class="overlay-content">
+        <h2 class="planet-name" id="planetName">Planet Name</h2>
+        <button class="focus-planet-btn" id="focusPlanetBtn">Focus on Planet</button>
+        <div class="planet-details">
+          <div class="detail-item">
+            <span class="detail-label">Type:</span>
+            <span class="detail-value" id="planetType"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Diameter:</span>
+            <span class="detail-value" id="planetDiameter"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Distance from Sun:</span>
+            <span class="detail-value" id="planetDistance"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Orbital Period:</span>
+            <span class="detail-value" id="planetOrbital"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Day Length:</span>
+            <span class="detail-value" id="planetDay"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Moons:</span>
+            <span class="detail-value" id="planetMoons"></span>
+          </div>
+        </div>
+        <p class="planet-description" id="planetDescription"></p>
+      </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

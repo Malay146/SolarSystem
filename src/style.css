@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Agdasima:wght@400;700&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+*{
+    margin: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+canvas.threejs {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.main{
+    position: absolute;
+    font-size: 4.5rem;
+    color: rgb(183, 183, 183);
+    top: 15px;
+    left: 30px;
+    font-family: 'Bebas Neue';
+    font-weight: 700;
+    letter-spacing: 3px;
+    word-spacing: 5px;
+    text-transform: uppercase;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Tablet and smaller devices */
+@media screen and (max-width: 768px) {
+    .main {
+        font-size: 3rem;
+        top: 10px;
+        left: 20px;
+        letter-spacing: 2px;
+        word-spacing: 3px;
+    }
+}
+
+/* Mobile devices */
+@media screen and (max-width: 480px) {
+    .main {
+        font-size: 2rem;
+        top: 10px;
+        left: 15px;
+        letter-spacing: 1.5px;
+        word-spacing: 2px;
+    }
+}
+
+/* Very small mobile devices */
+@media screen and (max-width: 320px) {
+    .main {
+        font-size: 1.5rem;
+        top: 8px;
+        left: 10px;
+        letter-spacing: 1px;
+        word-spacing: 2px;
+    }
+}
+
+/* Planet Overlay Panel */
+.planet-overlay {
+    position: fixed;
+    top: 0;
+    right: -50%;
+    width: 50%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+    transition: right 0.4s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+    color: #fff;
+}
+
+.planet-overlay.active {
+    right: 0;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 2.5rem;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    line-height: 1;
+    padding: 0;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.overlay-content {
+    padding: 60px 40px 40px;
+    font-family: 'Inter', sans-serif;
+}
+
+.planet-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #fff, #a8d8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+}
+
+.focus-planet-btn {
+    width: 100%;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.focus-planet-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.focus-planet-btn:active {
+    transform: translateY(0);
+}
+
+.planet-details {
+    margin-bottom: 30px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #a8d8ff;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.detail-value {
+    color: #fff;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.planet-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 20px;
+    text-align: justify;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Exit Focus Mode Button */
+.exit-focus-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    background: rgba(255, 59, 59, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.exit-focus-btn:hover {
+    background: rgba(255, 59, 59, 1);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 59, 59, 0.5);
+}
+
+.exit-focus-btn:active {
+    transform: scale(0.98);
+}
+
+/* Tablet responsive */
+@media screen and (max-width: 1024px) {
+    .planet-overlay {
+        width: 60%;
+        right: -60%;
+    }
+    
+    .planet-name {
+        font-size: 3rem;
+    }
+}
+
+/* Mobile responsive */
+@media screen and (max-width: 768px) {
+    .planet-overlay {
+        width: 85%;
+        right: -85%;
+    }
+    
+    .overlay-content {
+        padding: 50px 25px 30px;
+    }
+    
+    .planet-name {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .detail-label,
+    .detail-value {
+        font-size: 1rem;
+    }
+    
+    .planet-description {
+        font-size: 0.95rem;
+    }
+}
+
+/* Small mobile */
+@media screen and (max-width: 480px) {
+    .planet-overlay {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .overlay-content {
+        padding: 50px 20px 25px;
+    }
+    
+    .planet-name {
+        font-size: 2rem;
+    }
+    
+    .close-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 2rem;
+        top: 15px;
+        right: 15px;
+    }
+}
